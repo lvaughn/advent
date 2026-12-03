@@ -46,4 +46,3 @@ for row in range(height - 1):
                 n_squares += 1
 
 print("Part 1", n_squares)
-# 1921
