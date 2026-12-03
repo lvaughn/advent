@@ -31,4 +31,4 @@ height = len(lines)
 width = len(lines[0])
 
 
-print("Part 1", answer)
+print("Part 1:", answer)
