@@ -53,6 +53,14 @@ def will_work(orig_pattern: str, orig_target: str) -> str:
         target = target[len(pattern):]
     return start_pattern 
     
+for target in lines:
+    pattern = "?"
+    result = will_work(pattern, target)
+    while result is None:
+        pattern += "?"         
+        result = will_work(pattern, target)
+    answer += len(pattern)
+    
 print("Part 1:", answer)
 
 big_target = "".join(lines)
