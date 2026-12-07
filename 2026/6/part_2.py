@@ -24,6 +24,33 @@ import numpy as np
 
 # directions = [(-1, 0), (1, 0), (0, 1), (0, -1)]
 
+def test_grid(grid: np.ndarray):
+    # The light with ID 1 goes at coordinates 47,30.
+    # The light with ID 2 goes at coordinates 29,59.
+    # The light with ID 3 goes at coordinates 56,35.    
+    # 
+    # Returns the location of 2026 if the array can be lined up with those points
+    grid_size = grid.shape[0]
+    locations = {}      
+    for row in range(grid_size):
+        for col in range(grid_size):
+            locations[grid[row, col]] = (row, col) 
+            
+    row_1, col_1 = locations[1]
+    row_shift = 47 - row_1   
+    col_shift = 30 - col_1
+    
+    row_2, col_2 = locations[2]
+    if row_2 + row_shift != 29 or col_2 + col_shift != 59:
+        return None 
+    
+    row_3, col_3 = locations[3]
+    if row_3 + row_shift != 56 or col_3 + col_shift != 35:
+        return None
+    
+    row_2026, col_2026 = locations[2026]
+    return (row_shift + row_2026, col_shift + col_2026)
+    
 
 answer = 0
 with open(sys.argv[1], 'r') as infile:
@@ -46,10 +73,10 @@ edges = [node for node in connection_graph if len(connection_graph[node]) == 3]
 # print(corners)
 # print(edges) 
 
-graph_size = int(math.sqrt(len(connection_graph)))
-grid = np.zeros((graph_size, graph_size), dtype=int)
+grid_size = int(math.sqrt(len(connection_graph)))
+grid = np.zeros((grid_size, grid_size), dtype=int)
 
-
+# Pick one corner at random, fill in the top row
 grid[0, 0] = corners[0]
 grid[0, 1] = connection_graph[corners[0]][0] # pick a random direction
 visited = {corners[0], grid[0,1]}
@@ -61,11 +88,11 @@ while col < 40:
             visited.add(node)
             col += 1
             break 
-        
+
+# Fill in the left column        
 row = 1
 grid[1, 0] = connection_graph[corners[0]][1] # go the other direction down
 visited.add(grid[1, 0])
-print(corners)
 
 while row < 40:
     for node in connection_graph[grid[row, 0]]:
@@ -75,39 +102,23 @@ while row < 40:
             row += 1
             break         
         
-bottom_left_corner = grid[-1, 0]
-grid[-1, 1] = [n for n in connection_graph[bottom_left_corner] if n not in visited][0]
-col = 1
-while col < 40:
-    for node in connection_graph[grid[-1, col]]:
-        if (node in edges or node in corners) and node not in visited:
-            grid[-1, col + 1] = node
-            visited.add(node)
-            col += 1
-            break 
-        
-for col in range(graph_size - 1):
-    for row in range(1, graph_size - 1):
+# Fill in the rest of the grid
+for col in range(grid_size - 1):
+    for row in range(1, grid_size):
         grid[row, col + 1] = [n for n in connection_graph[grid[row, col]] if n not in visited][0]     
         visited.add(grid[row, col + 1]) 
   
-locations = {}      
-for row in range(graph_size):
-    for col in range(graph_size):
-        locations[grid[row, col]] = (row, col)
-    
-print(locations[1])
-print(locations[2])
-print(locations[3])
-print(locations[2026])
+# Get all 8 symetries of the square and test them
+grid_90 = np.rot90(grid)
+grid_180 = np.rot90(grid, k=2)
+grid_270 = np.rot90(grid, k=-1)
 
-#The light with ID 1 goes at coordinates 47,30.
-# The light with ID 2 goes at coordinates 29,59.
-# The light with ID 3 goes at coordinates 56,35.
+grid_flip = np.flip(grid, axis=0)
+grid_flip_90 = np.rot90(grid_flip)
+grid_flip_180 = np.rot90(grid_flip, k=2)
+grid_flip_270 = np.rot90(grid_flip, k=-1)
 
-# Based on visual inspection:
-row, col = locations[2026]
-new_row = graph_size - row + 19
-new_col = col + 26
-
-print("Part 2:", new_row, new_col)
+for g in [grid, grid_90, grid_180, grid_270, grid_flip, grid_flip_90, grid_flip_180, grid_flip_270]:
+    result = test_grid(g)
+    if result is not None:
+        print(f"Part 2: {result[0]},{result[1]}")
