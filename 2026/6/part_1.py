@@ -37,7 +37,6 @@ for l in lines:
         connection_graph[src].append(dest)
         connection_graph[dest].append(src)
         
-print(connection_graph['1'])
         
 while len(connection_graph) > 1:
     to_remove = [node for node in connection_graph if len(connection_graph[node]) < 4]
