@@ -42,7 +42,6 @@ start_loc = int(lines[1].split(':')[1]) + 100000000000000
 pw_length = int(lines[2].split(':')[1])
 start_seed = seed 
 
-
 # There's a better way to do this, but fixing it is a TODO
 round = 1
 blocks = []
