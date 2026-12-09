@@ -5,6 +5,7 @@ import sys
 # from itertools import count, product, permutations, combinations, combinations_with_replacement
 # from sortedcontainers import SortedSet, SortedDict, SortedList
 # from z3 import Solver, BitVec, Distinct, Int, Sum, sat, Optimize #pip install z3-solver
+from frozendict import frozendict 
 # from networkx import networkx as nx  
 # import sympy as sym
 # from intervaltree import IntervalTree
