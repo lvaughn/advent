@@ -93,12 +93,8 @@ answer = 1
 for i, line in enumerate(lines):
     if line == "":
         answer *= process_zone(lines[zone_start:i])
-        print(answer)
         zone_start = i + 1
 
 answer *= process_zone(lines[zone_start:]) # Get the last zone         
     
 print("Part 2:", answer)
-
-
-# 3888716832 (too high)
