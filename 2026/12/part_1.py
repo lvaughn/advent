@@ -156,7 +156,7 @@ def get_room_paths(room_id: str, recursion_level: int) -> RoomPaths:
     G.add_edge("R0", f"SubRoom_R{mid_point}_C{n_cols - 1}_R0", weight=0)
     
     # Get the distances
-    distances = dict(nx.shortest_path_length(G, weight='weight'))
+    # distances = dict(nx.shortest_path_length(G, weight='weight'))
     paths = defaultdict(lambda: defaultdict(list))
     # print(indent, "distances", dict(distances))
     # print(indent, "L0", dict(nx.shortest_path_length(G, source="L0", weight='weight')))
@@ -166,9 +166,10 @@ def get_room_paths(room_id: str, recursion_level: int) -> RoomPaths:
     for side in ['T', 'R', 'B', 'L']:
         entrance_ids.extend(f"{side}{i}" for i in range(n_entrances))
     for i, start in enumerate(entrance_ids[:-1]):    
+        distances = dict(nx.shortest_path_length(G, source=start, weight='weight'))
         for end in entrance_ids[i+1:]:
-            if start in distances and end in distances[start]:
-                paths[start][end] = paths[end][start] = distances[start][end]
+            if end in distances:
+                paths[start][end] = paths[end][start] = distances[end]
     
     # print(f"{indent}Finishing {room_id}:{recursion_level}")
     return RoomPaths(n_entrances, paths)
